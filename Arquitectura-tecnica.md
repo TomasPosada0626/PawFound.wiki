@@ -8,18 +8,20 @@ las épicas.
 
 | Área | Tecnología |
 | --- | --- |
-| Aplicación móvil | React Native + Expo + TypeScript |
+| Aplicación móvil | React Native + Expo + TypeScript + NativeWind |
 | Backend | Go |
-| API HTTP | Chi + OpenAPI |
+| API HTTP | Chi + OpenAPI (cliente TS generado desde el contrato) |
 | Tiempo real (mensajería) | WebSockets |
-| Base de datos | PostgreSQL + PostGIS |
-| Acceso a datos | pgx + sqlc |
-| Imágenes | Cloudflare R2 |
+| Base de datos | PostgreSQL + PostGIS (Supabase para MVP/dev, no definitivo para producción) |
+| Acceso a datos | pgx + sqlc, migraciones SQL versionadas |
+| Autenticación | JWT + Argon2id + OAuth (Google/Facebook/Apple) + verificación SMS |
+| Imágenes | Cloudflare R2, subida directa con URL firmada + pHash |
 | Notificaciones Android | Firebase Cloud Messaging |
 | Caché y límites de uso | Upstash Redis |
 | Errores y observabilidad | Sentry + logs estructurados |
-| Pruebas y CI | GitHub Actions |
+| Pruebas y CI | GitHub Actions, golangci-lint/gofumpt, Renovate |
 | Entorno local | Docker Compose |
+| Estructura | Monorepo: apps/mobile, apps/api, packages/contracts, infra |
 
 Lanzamiento inicial solo Android; no se asume soporte iOS o web hasta que se decida
 explícitamente. Idioma inicial español, con inglés como segundo idioma previsto.
@@ -72,10 +74,14 @@ Detalle completo en
 [docs/ARCHITECTURE.md](https://github.com/TomasPosada0626/PawFound/blob/main/docs/ARCHITECTURE.md#estrategia-de-pruebas-y-seguridad)
 en el repositorio.
 
+## Decisiones ya resueltas
+
+- Radio del círculo de vida: `300 m + 250 m × √(horas transcurridas)`, tope 5 km — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10) (v1, pendiente de validación experta).
+- Ubicación en mapa/detalle siempre aproximada, nunca exacta por defecto — [issue #46](https://github.com/TomasPosada0626/PawFound/issues/46).
+
 ## Decisiones abiertas
 
-- Regla exacta de expansión del radio del círculo de vida — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10).
-- Ubicación aproximada vs. dirección exacta en el detalle de mascota — [issue #46](https://github.com/TomasPosada0626/PawFound/issues/46).
+- Registro ante el RNBD (SIC) y tratamiento reforzado de datos de menores — pendientes de asesoría legal.
 
 ## Ver también
 
