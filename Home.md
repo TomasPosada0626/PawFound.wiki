@@ -60,3 +60,24 @@ PawFound se construye bajo estos principios no negociables:
 main
 └── develop
     └── feature/ID-nombre-corto
+```
+
+`main` es la rama de producción, `develop` integra trabajo en curso, y cada tarea vive en
+`feature/<issue>-<nombre-corto>` (por ejemplo `feature/1-gobierno-repositorio`), fusionada a
+`develop` por pull request usando la [plantilla de PR](https://github.com/TomasPosada0626/PawFound/blob/main/.github/pull_request_template.md).
+Detalle completo en [Flujo de contribución](Flujo-de-contribucion).
+
+---
+
+## Contenido de la wiki
+
+- [Visión y producto](Vision-y-producto) — usuarios, propósito, posicionamiento.
+- [Guía de diseño](Guia-de-diseno) — referencia visual y sistema de diseño.
+- [Arquitectura técnica](Arquitectura-tecnica) — detalle de backend, app y proveedores.
+- [Gobernanza del proyecto](Gobernanza-del-proyecto) — labels, hitos, épicas, sprints.
+- [Flujo de contribución](Flujo-de-contribucion) — cómo proponer, ramear y enviar cambios.
+- [Glosario](Glosario) — círculo de vida, Alerta Ángel, insignia azul, grupos de caso.
+- [Preguntas frecuentes](Preguntas-frecuentes)
+
+La fuente canónica versionada sigue siendo [`docs/`](https://github.com/TomasPosada0626/PawFound/tree/main/docs)
+en el repositorio; esta wiki es la puerta de entrada legible para quien colabora.

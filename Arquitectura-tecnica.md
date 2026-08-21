@@ -1,0 +1,68 @@
+# Arquitectura técnica
+
+Detalle técnico de [`docs/ARCHITECTURE.md`](https://github.com/TomasPosada0626/PawFound/blob/main/docs/ARCHITECTURE.md)
+en el repositorio, que es la versión canónica y se actualiza a medida que se implementan
+las épicas.
+
+## Stack
+
+| Área | Tecnología |
+| --- | --- |
+| Aplicación móvil | React Native + Expo + TypeScript |
+| Backend | Go |
+| API HTTP | Chi + OpenAPI |
+| Tiempo real (mensajería) | WebSockets |
+| Base de datos | PostgreSQL + PostGIS |
+| Acceso a datos | pgx + sqlc |
+| Imágenes | Cloudflare R2 |
+| Notificaciones Android | Firebase Cloud Messaging |
+| Caché y límites de uso | Upstash Redis |
+| Errores y observabilidad | Sentry + logs estructurados |
+| Pruebas y CI | GitHub Actions |
+| Entorno local | Docker Compose |
+
+Lanzamiento inicial solo Android; no se asume soporte iOS o web hasta que se decida
+explícitamente. Idioma inicial español, con inglés como segundo idioma previsto.
+
+## Por qué estas piezas
+
+- **PostGIS**: permite modelar el "círculo de vida" (radio de búsqueda por caso) como una
+  consulta geoespacial nativa en vez de calcular distancias a mano.
+- **sqlc**: genera código Go tipado a partir de SQL explícito, evitando un ORM opaco sobre
+  un esquema que todavía va a cambiar mientras se valida el MVP.
+- **Chi + OpenAPI**: router liviano en Go con contrato de API explícito y versionable,
+  consumible desde la app Expo sin ambigüedad.
+- **WebSockets**: necesarios para que los chats (DM y grupos de caso) se sientan en vivo,
+  no solo para notificaciones push.
+- **Docker Compose**: entorno local reproducible (API + PostgreSQL/PostGIS + Redis) sin
+  depender de servicios en la nube para desarrollar.
+
+## Proveedores externos
+
+| Proveedor | Uso | Datos | Estado |
+| --- | --- | --- | --- |
+| Cloudflare R2 | Almacenamiento de imágenes | Archivos sin metadatos EXIF | Por evaluar |
+| Firebase Cloud Messaging | Notificaciones push Android | Token de dispositivo y mensaje mínimo | Por evaluar |
+| Upstash Redis | Caché y límites de uso | Claves técnicas efímeras | Por evaluar |
+| Sentry | Telemetría de errores | Telemetría minimizada | Por evaluar |
+
+Ningún proveedor se activa en producción sin completar su evaluación de seguridad y
+privacidad — ver
+[docs/legal/incidentes-y-proveedores.md](https://github.com/TomasPosada0626/PawFound/blob/main/docs/legal/incidentes-y-proveedores.md).
+
+## Principios de datos
+
+- No se muestran coordenadas ni direcciones exactas por defecto.
+- Un caso y su chat se archivan al marcar la mascota como encontrada; no se eliminan
+  automáticamente.
+- Los consentimientos (ubicación, notificaciones) son granulares, revocables y auditables.
+
+## Decisiones abiertas
+
+- Regla exacta de expansión del radio del círculo de vida — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10).
+- Ubicación aproximada vs. dirección exacta en el detalle de mascota — [issue #46](https://github.com/TomasPosada0626/PawFound/issues/46).
+
+## Ver también
+
+- [Visión y producto](Vision-y-producto)
+- [Gobernanza del proyecto](Gobernanza-del-proyecto)
