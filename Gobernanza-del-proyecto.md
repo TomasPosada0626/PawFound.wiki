@@ -66,7 +66,11 @@ aceptación, riesgos conocidos y dependencias identificadas — no solo un títu
 ## Definición de terminado
 
 Una tarea está terminada cuando cumple sus criterios de aceptación, está revisada,
-documentada y validada de forma proporcional al riesgo.
+documentada y validada de forma proporcional al riesgo. Para cualquier cambio de código
+(no documentación), además: pruebas unitarias, análisis estático sin hallazgos nuevos,
+pruebas end-to-end del flujo completo afectado, pruebas de vulnerabilidades, y cobertura
+≥ 80 % en el código nuevo o modificado — ver
+[Arquitectura técnica § Estrategia de pruebas y seguridad](Arquitectura-tecnica#estrategia-de-pruebas-y-seguridad).
 
 ## Ver también
 

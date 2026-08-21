@@ -57,6 +57,21 @@ privacidad — ver
   automáticamente.
 - Los consentimientos (ubicación, notificaciones) son granulares, revocables y auditables.
 
+## Estrategia de pruebas y seguridad
+
+Barra obligatoria para todo código: pruebas unitarias, análisis estático, end-to-end de
+flujos completos y pruebas de vulnerabilidades, con cobertura ≥ 80 % en lo nuevo o
+modificado.
+
+| Capa | Unitarias | Estático | E2E | Vulnerabilidades |
+| --- | --- | --- | --- | --- |
+| API (Go) | `go test` + testify | `golangci-lint` | integración contra Postgres/PostGIS real (Docker Compose) | `govulncheck` + `gosec` |
+| App (Expo/RN/TS) | Jest + React Native Testing Library | ESLint + TypeScript estricto | Detox o Maestro sobre flujos completos | `npm audit` / Dependabot |
+
+Detalle completo en
+[docs/ARCHITECTURE.md](https://github.com/TomasPosada0626/PawFound/blob/main/docs/ARCHITECTURE.md#estrategia-de-pruebas-y-seguridad)
+en el repositorio.
+
 ## Decisiones abiertas
 
 - Regla exacta de expansión del radio del círculo de vida — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10).
