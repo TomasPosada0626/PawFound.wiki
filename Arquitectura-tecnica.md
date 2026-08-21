@@ -76,8 +76,9 @@ en el repositorio.
 
 ## Decisiones ya resueltas
 
-- Radio del círculo de vida: `300 m + 250 m × √(horas transcurridas)`, tope 5 km — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10) (v1, pendiente de validación experta).
+- Radio del círculo de vida **por perfil** (especie + evento traumático o no), no una sola fórmula — [issue #10](https://github.com/TomasPosada0626/PawFound/issues/10). Tabla completa en [PRODUCT.md](https://github.com/TomasPosada0626/PawFound/blob/main/PRODUCT.md).
 - Ubicación en mapa/detalle siempre aproximada, nunca exacta por defecto — [issue #46](https://github.com/TomasPosada0626/PawFound/issues/46).
+- Métricas de éxito del MVP: tasa de reencuentro a 14 días — [issue #9](https://github.com/TomasPosada0626/PawFound/issues/9).
 
 ## Decisiones abiertas
 

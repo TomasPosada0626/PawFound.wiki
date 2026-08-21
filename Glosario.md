@@ -6,9 +6,14 @@ Términos propios de PawFound que no se explican por sí solos.
 
 El radio estimado de búsqueda alrededor del último punto donde se vio a una mascota
 perdida, mostrado en el mapa y en el detalle de mascota. Se amplía automáticamente con el
-tiempo (por ejemplo, "radio estimado de vida: 400 m, última vez vista hace 25 min"). La
-regla exacta de expansión (qué tan rápido crece y hasta qué tope) es una decisión de
-producto pendiente — ver la épica Producto y descubrimiento.
+tiempo, pero **no igual para todos los casos**: un perro asustado por un evento traumático
+(fuegos artificiales, accidente, tormenta) puede recorrer varios kilómetros en horas por
+pánico, mientras que un gato o mascota tímida/de interior típicamente se esconde cerca y
+se queda quieta — para ese perfil el radio crece muy poco a propósito, porque la
+estrategia recomendada es buscar intensivamente cerca, no esperar que se haya ido lejos.
+Tabla completa de perfiles y fórmulas en
+[PRODUCT.md](https://github.com/TomasPosada0626/PawFound/blob/main/PRODUCT.md) —
+[issue #10](https://github.com/TomasPosada0626/PawFound/issues/10).
 
 ## Insignia azul
 
