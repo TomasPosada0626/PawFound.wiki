@@ -6,7 +6,7 @@ PawFound es una aplicación móvil gratuita para Android que ayuda a reportar ma
 
 La aplicación enviará alertas de mascotas perdidas a usuarios cercanos que hayan dado su consentimiento, mediante notificaciones push y sin revelar ubicaciones exactas.
 
-![Logo de PawFound](URL_DEL_LOGO_CUANDO_ESTE_DISPONIBLE)
+![Logo de PawFound](logo.png)
 
 ---
 
